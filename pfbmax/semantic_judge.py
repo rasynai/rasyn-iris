@@ -232,8 +232,9 @@ def _norm_map(source: str) -> tuple[str, list[int]]:
             chars.append(" ")
             idx.append(i)
             pending_space = False
-        chars.append(ch.lower())
-        idx.append(i)
+        for lc in ch.lower():  # lower() can expand one char to several
+            chars.append(lc)
+            idx.append(i)
     return "".join(chars), idx
 
 
